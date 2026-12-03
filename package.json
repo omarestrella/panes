@@ -1,0 +1,26 @@
+{
+  "name": "panes",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Panes: a browser extension that keeps tab groups, tabs and split views in sync across browsers through a Rex server.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "bun": ">=1.4.5"
+  },
+  "scripts": {
+    "build": "bun scripts/build.ts",
+    "typecheck": "tsc -p .",
+    "test": "bun test test/",
+    "test:ext": "bun test/e2e-extension.ts",
+    "icons": "bun scripts/render-icons.ts",
+    "dev": "bun scripts/dev.ts",
+    "server": "bun src/server/cli.ts --hostname panes-dev --state-dir .demo/server"
+  },
+  "devDependencies": {
+    "playwright": "^1.65.2",
+    "typescript": "^7.0.2",
+    "@types/bun": "^1.4.5"
+  },
+  "packageManager": "bun@1.4.5"
+}

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
+  <!-- Four panes, in Nord: nord1 behind, a frost (nord8) and a nord9 pane among Snow Storm (nord4) ones. -->
+  <rect x="2" y="2" width="92" height="92" rx="22" fill="#3b4252"/>
+  <rect x="16" y="16" width="30" height="30" rx="7" fill="#88c0d0"/>
+  <rect x="50" y="16" width="30" height="30" rx="7" fill="#d8dee9"/>
+  <rect x="16" y="50" width="30" height="30" rx="7" fill="#d8dee9"/>
+  <rect x="50" y="50" width="30" height="30" rx="7" fill="#81a1c1"/>
+</svg>
