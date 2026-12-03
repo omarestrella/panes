@@ -77,9 +77,9 @@ bun run build      # dist/extension-dev, dist/extension + its zip, dist/server (
 
 ## Releasing
 
-Run the **Release** workflow from the Actions tab and pick patch, minor, major or an exact version. It bumps the version in `package.json` and `src/product.ts`, tests and builds, commits the bump to `main` with a `v` tag, attaches the store zip to a GitHub release, and publishes `@omarestrella/panes` to npm. `bun scripts/version.ts patch` does the bump locally.
+Run the **Release** workflow from the Actions tab and pick patch, minor, major or an exact version. It bumps the version in `package.json` and `src/product.ts`, tests and builds, commits the bump to `main` with a `v` tag, attaches the store zip to a GitHub release, and stages `@omarestrella/panes` on npm. The npm release goes live once you approve it on npmjs.com with 2FA. `bun scripts/version.ts patch` does the bump locally.
 
-npm publishing uses [trusted publishing](https://docs.npmjs.com/trusted-publishers), so there's no npm token in the repo. The package's trusted publisher on npmjs.com is user `omarestrella`, repository `panes`, workflow `release.yml`.
+npm publishing uses [trusted publishing](https://docs.npmjs.com/trusted-publishers), so there's no npm token in the repo. The package's trusted publisher on npmjs.com is user `omarestrella`, repository `panes`, workflow `release.yml`, and it's only allowed to stage.
 
 The zip is what goes to the Chrome Web Store. Zips aren't committed.
 

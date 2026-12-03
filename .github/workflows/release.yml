@@ -1,5 +1,5 @@
 # Run from the Actions tab. Bumps the version, tests and builds, commits and tags the bump on main,
-# creates a GitHub release with the store ZIP, and publishes @omarestrella/panes to npm.
+# creates a GitHub release with the store ZIP, and stages @omarestrella/panes on npm for approval.
 # ZIPs live only in releases, never in the repository.
 #
 # npm publishing uses trusted publishing (OIDC), so there's no npm token here. On npmjs.com, the
@@ -13,7 +13,7 @@ on:
         required: true
         default: patch
       npm:
-        description: "Publish @omarestrella/panes to npm"
+        description: "Stage @omarestrella/panes on npm"
         type: boolean
         default: true
 
@@ -70,7 +70,9 @@ jobs:
           shasum -a 256 panes-extension-*.zip > SHA256SUMS
           gh release create "v$VERSION" panes-extension-*.zip SHA256SUMS --verify-tag --title "Panes v$VERSION" --generate-notes
 
-      - name: Publish to npm
+      # The trusted publisher may only stage: approve the release on npmjs.com (or with
+      # `npm stage approve`) with 2FA to make it live.
+      - name: Stage on npm
         if: inputs.npm
         working-directory: dist/server
-        run: npm publish --access public
+        run: npm stage publish
