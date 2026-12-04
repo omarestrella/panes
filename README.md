@@ -5,8 +5,7 @@
 <h1 align="center">Panes</h1>
 
 <p align="center">
-  <strong>Your tab groups, in every browser.</strong><br>
-  Synced through a <a href="https://www.superlogical.com/rex/">Rex</a> server you run on your own <a href="https://tailscale.com/">Tailscale</a> network. No account, no cloud.
+  A browser extension that syncs tab groups between browsers, through a <a href="https://www.superlogical.com/rex/">Rex</a> server you run on your <a href="https://tailscale.com/">Tailscale</a> network. No account or third-party cloud needed.
 </p>
 
 <p align="center">
@@ -30,14 +29,13 @@
 
 Share a tab group and it opens in your other browsers. From then on, any tabs you add, close, move or navigate follow along.
 
-## Features
+## What syncs
 
-- **Live tab groups.** New tabs, closed tabs, navigation, tab order and group names stay in sync across every browser connected to your server.
-- **Pick what's shared.** One switch per group. Groups you don't share are never touched, and turning sync off leaves the tabs where they are.
-- **Split View too.** Side-by-side tabs stay split on every computer, in browsers that have Chrome's Split View.
-- **Your own server.** Tabs only travel between your browsers and a Rex server you run, over your tailnet. One command starts it, in the foreground or in the background.
-- **Survives restarts.** Reload the extension, restart the browser or the server, and your groups come back where they were.
-- **Light and dark.** The popup follows your system theme, in [Nord](https://www.nordtheme.com/) colors.
+- Tabs you open, close, move or navigate in a shared group
+- The group's name and the order of its tabs
+- Split View, in browsers that have Chrome's Split View API (others show the split as two tabs)
+
+You turn sync on per group, with a switch in the popup. Groups you don't share aren't sent anywhere, and turning sync off for a group leaves its tabs open. Shared groups are kept on the server, so they're still there after you restart a browser or the server.
 
 <table>
   <tr>
@@ -45,14 +43,14 @@ Share a tab group and it opens in your other browsers. From then on, any tabs yo
     <td width="50%"><img src="docs/images/setup.png" alt="Connecting the popup to a server"></td>
   </tr>
   <tr>
-    <td align="center">One switch per group</td>
-    <td align="center">Connect to your own server</td>
+    <td align="center">The popup</td>
+    <td align="center">Connecting to a server</td>
   </tr>
   <tr>
     <td colspan="2"><img src="docs/images/themes.png" alt="The popup in light and dark themes"></td>
   </tr>
   <tr>
-    <td colspan="2" align="center">Follows your system's light or dark theme</td>
+    <td colspan="2" align="center">The popup follows the system's light or dark theme</td>
   </tr>
 </table>
 
@@ -64,7 +62,7 @@ Share a tab group and it opens in your other browsers. From then on, any tabs yo
    ```
    The first time, approve it with the Tailscale link it prints. Then it prints its address, like `panes.your-tailnet.ts.net`.
 2. **Install the extension** in each browser, from the [latest release](https://github.com/omarestrella/panes/releases/latest) (see [Setup](#setup)).
-3. **Connect:** open the Panes popup, click the cog, enter the server's address, and flip on the groups you want everywhere.
+3. **Connect:** open the Panes popup, click the cog, enter the server's address, then turn on sync for the groups you want to share.
 
 ## How it works
 
