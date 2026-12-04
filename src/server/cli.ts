@@ -48,21 +48,20 @@ function fail(message: string): never {
 }
 
 // --- options ----------------------------------------------------------------------------------------
-let args = process.argv.slice(2);
+// `daemon <command>` can come before or after the options (bun run server daemon start puts it after).
+const args = process.argv.slice(2);
 let command: "run" | "start" | "stop" | "status" = "run";
-if (args[0] === "daemon") {
-  const sub = args[1];
-  if (sub !== "start" && sub !== "stop" && sub !== "status") fail(`daemon takes start, stop or status${sub ? `, not ${sub}` : ""} (see --help)`);
-  command = sub;
-  args = args.slice(2);
-}
 let HOSTNAME = "panes";
 let STATE: string | null = null;
 const ids = [...EXTENSION_IDS];
 for (let i = 0; i < args.length; i++) {
   const a = args[i];
   const value = () => args[++i] ?? fail(`${a} needs a value`);
-  if (a === "-h" || a === "--help") {
+  if (a === "daemon") {
+    const sub = args[++i];
+    if (sub !== "start" && sub !== "stop" && sub !== "status") fail(`daemon takes start, stop or status${sub ? `, not ${sub}` : ""} (see --help)`);
+    command = sub;
+  } else if (a === "-h" || a === "--help") {
     process.stdout.write(HELP);
     process.exit(0);
   } else if (a === "--hostname") HOSTNAME = value();
