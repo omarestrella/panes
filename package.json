@@ -22,5 +22,8 @@
     "typescript": "^7.0.2",
     "@types/bun": "^1.4.5"
   },
-  "packageManager": "bun@1.4.5"
+  "packageManager": "bun@1.4.5",
+  "dependencies": {
+    "nanotar": "0.3.0"
+  }
 }

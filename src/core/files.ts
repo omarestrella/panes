@@ -4,60 +4,36 @@
 // restart, so one is made for each transfer and closed after it.
 
 import type { RexControl } from "../protocol/control.ts";
+import { createTar, parseTar } from "nanotar";
 import { sha256 } from "./url.ts";
 
 const DIR = ".panes/urls";
 const MAX_URL_BYTES = 64 * 1024;
 const TIMEOUT_MS = 15_000;
 
-// --- tar (ustar): just enough for directories and small files ---------------------------------------
+// --- tar: nanotar writes and reads it -------------------------------------------------------------
 type Bytes = Uint8Array<ArrayBuffer>;
 const enc = new TextEncoder();
 const dec = new TextDecoder();
 
-function header(name: string, size: number, dir: boolean): Bytes {
-  const h = new Uint8Array(512);
-  const put = (s: string, at: number) => h.set(enc.encode(s), at);
-  const oct = (n: number, len: number) => n.toString(8).padStart(len - 1, "0") + "\0";
-  put(name, 0);
-  put(oct(dir ? 0o700 : 0o600, 8), 100);
-  put(oct(0, 8), 108);
-  put(oct(0, 8), 116);
-  put(oct(size, 12), 124);
-  put(oct(Math.floor(Date.now() / 1000), 12), 136);
-  put("        ", 148); // the checksum counts its own field as spaces
-  put(dir ? "5" : "0", 156);
-  put("ustar\0", 257);
-  put("00", 263);
-  put(oct(h.reduce((a, b) => a + b, 0), 7) + " ", 148);
-  return h;
+/** A tar of ~/.panes/urls/<sha> holding the URL: private to the user, like the rest of ~/.panes. */
+export function urlTar(sha: string, url: string): Bytes {
+  const attrs = { uid: 0, gid: 0 };
+  const t = createTar([
+    { name: ".panes/", attrs: { ...attrs, mode: "700" } },
+    { name: `${DIR}/`, attrs: { ...attrs, mode: "700" } },
+    { name: `${DIR}/${sha}`, data: enc.encode(url), attrs: { ...attrs, mode: "600" } },
+  ]);
+  // nanotar pads to 10 KiB records but leaves out the two zero blocks that end an archive when the
+  // entries fill those records exactly: always add them.
+  return concat([new Uint8Array(t), new Uint8Array(1024)]);
 }
 
-export function tar(entries: { name: string; data?: Bytes }[]): Bytes {
-  const parts: Bytes[] = [];
-  for (const e of entries) {
-    parts.push(header(e.name, e.data?.length ?? 0, !e.data));
-    if (e.data) {
-      const body = new Uint8Array(Math.ceil(e.data.length / 512) * 512);
-      body.set(e.data);
-      parts.push(body);
-    }
-  }
-  parts.push(new Uint8Array(1024));
-  return concat(parts);
-}
-
-/** The first regular file in a tar. */
-export function firstFile(t: Bytes): Bytes | null {
-  for (let at = 0; at + 512 <= t.length; ) {
-    const h = t.subarray(at, at + 512);
-    if (h.every((b) => b === 0)) return null;
-    const size = parseInt(dec.decode(h.subarray(124, 136)).replace(/\0/g, "").trim() || "0", 8);
-    const type = String.fromCharCode(h[156]);
-    if (type === "0" || type === "\0") return t.slice(at + 512, at + 512 + size);
-    at += 512 + Math.ceil(size / 512) * 512;
-  }
-  return null;
+/** The first regular file's contents in a tar, as text. */
+export function fileText(t: Bytes): string | null {
+  // nanotar reads `data.buffer` from its start, so hand it an array that owns its buffer.
+  const file = parseTar(t.slice()).find((f) => f.type === "file");
+  return file?.data ? dec.decode(file.data) : null;
 }
 
 function concat(parts: Bytes[]): Bytes {
@@ -143,13 +119,12 @@ export class LongUrls {
   /** Writes the URL's file on the server's machine. The session must be attached. */
   async store(sessionId: string, url: string): Promise<void> {
     const sha = await sha256(url);
-    const data = enc.encode(url);
-    const body = tar([{ name: ".panes/" }, { name: `${DIR}/` }, { name: `${DIR}/${sha}`, data }]);
+    const body = urlTar(sha, url);
     await this.withFsBlock(sessionId, async (blockId) => {
       const r = await this.control.call<{ ticket: string }>("com.superlogical.fs.upload_begin", {
         session_id: sessionId,
         block_id: blockId,
-        args: { ref: `upload:${crypto.randomUUID()}`, path: "", roots: 1, entries: 3, size: data.length },
+        args: { ref: `upload:${crypto.randomUUID()}`, path: "", roots: 1, entries: 3, size: enc.encode(url).length },
       });
       await bytesStream(this.dataUrl, r.ticket, { upload: body });
     });
@@ -168,8 +143,7 @@ export class LongUrls {
       });
       return bytesStream(this.dataUrl, r.ticket, { maxBytes: MAX_URL_BYTES + 2048 });
     });
-    const file = firstFile(t);
-    const url = file ? dec.decode(file) : "";
+    const url = fileText(t) ?? "";
     if ((await sha256(url)) !== sha) throw new Error("a long URL's file doesn't match its key");
     this.known.set(sha, url);
     return url;
