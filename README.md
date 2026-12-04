@@ -1,8 +1,80 @@
-# Panes
+<p align="center">
+  <img src="docs/images/icon.png" width="112" height="112" alt="Panes icon">
+</p>
 
-A browser extension that syncs tab groups between browsers, using a [Rex](https://www.superlogical.com/rex/) server you run on your [Tailscale](https://tailscale.com/) network. No account or third-party cloud needed.
+<h1 align="center">Panes</h1>
+
+<p align="center">
+  <strong>Your tab groups, in every browser.</strong><br>
+  Synced through a <a href="https://www.superlogical.com/rex/">Rex</a> server you run on your own <a href="https://tailscale.com/">Tailscale</a> network. No account, no cloud.
+</p>
+
+<p align="center">
+  <a href="https://github.com/omarestrella/panes/releases/latest"><img src="https://img.shields.io/github/v/release/omarestrella/panes?label=extension" alt="Latest release"></a>
+  <a href="https://www.npmjs.com/package/@omarestrella/panes"><img src="https://img.shields.io/npm/v/@omarestrella/panes?label=server" alt="npm version"></a>
+  <a href="https://github.com/omarestrella/panes/actions/workflows/ci.yml"><img src="https://github.com/omarestrella/panes/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/omarestrella/panes" alt="MIT license"></a>
+</p>
+
+<p align="center">
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#how-it-works">How it works</a> ·
+  <a href="#setup">Setup</a> ·
+  <a href="#development">Development</a> ·
+  <a href="PRIVACY.md">Privacy</a>
+</p>
+
+<p align="center">
+  <img src="docs/images/sync.png" alt="The same &quot;Lisbon trip&quot; tab group, with Google Maps open, in two browser windows">
+</p>
 
 Share a tab group and it opens in your other browsers. From then on, any tabs you add, close, move or navigate follow along.
+
+## Features
+
+- **Live tab groups.** New tabs, closed tabs, navigation, tab order and group names stay in sync across every browser connected to your server.
+- **Pick what's shared.** One switch per group. Groups you don't share are never touched, and turning sync off leaves the tabs where they are.
+- **Split View too.** Side-by-side tabs stay split on every computer, in browsers that have Chrome's Split View.
+- **Your own server.** Tabs only travel between your browsers and a Rex server you run, over your tailnet. One command starts it, in the foreground or in the background.
+- **Survives restarts.** Reload the extension, restart the browser or the server, and your groups come back where they were.
+- **Light and dark.** The popup follows your system theme, in [Nord](https://www.nordtheme.com/) colors.
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/images/popup.png" alt="The Panes popup, with a sync switch for each tab group"></td>
+    <td width="50%"><img src="docs/images/setup.png" alt="Connecting the popup to a server"></td>
+  </tr>
+  <tr>
+    <td align="center">One switch per group</td>
+    <td align="center">Connect to your own server</td>
+  </tr>
+  <tr>
+    <td colspan="2"><img src="docs/images/themes.png" alt="The popup in light and dark themes"></td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center">Follows your system's light or dark theme</td>
+  </tr>
+</table>
+
+## Quick start
+
+1. **Run the server** on any computer with [Rex](https://www.superlogical.com/rex/) 1.0.1+ and Node 20+:
+   ```sh
+   npx @omarestrella/panes daemon start
+   ```
+   The first time, approve it with the Tailscale link it prints. Then it prints its address, like `panes.your-tailnet.ts.net`.
+2. **Install the extension** in each browser, from the [latest release](https://github.com/omarestrella/panes/releases/latest) (see [Setup](#setup)).
+3. **Connect:** open the Panes popup, click the cog, enter the server's address, and flip on the groups you want everywhere.
+
+## How it works
+
+```mermaid
+flowchart LR
+  A["Browser A<br/>Panes extension"] <-->|WebSocket over your tailnet| R[("Rex server<br/>panes.your-tailnet.ts.net")]
+  B["Browser B<br/>Panes extension"] <-->|WebSocket over your tailnet| R
+```
+
+Each shared tab group is a session on the Rex server, and each tab is a pane in it, labelled with the tab's URL. When one browser changes a group, the server tells the others and they apply the same change. A URL too long for a label is kept as a file on the server's machine, under `~/.panes/urls`. The server only listens on your tailnet, and only lets the Panes extension in.
 
 ## Setup
 
