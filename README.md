@@ -37,23 +37,6 @@ Share a tab group and it opens in your other browsers. From then on, any tabs yo
 
 You turn sync on per group, with a switch in the popup. Groups you don't share aren't sent anywhere, and turning sync off for a group leaves its tabs open. Shared groups are kept on the server, so they're still there after you restart a browser or the server.
 
-<table>
-  <tr>
-    <td width="50%"><img src="docs/images/popup.png" alt="The Panes popup, with a sync switch for each tab group"></td>
-    <td width="50%"><img src="docs/images/setup.png" alt="Connecting the popup to a server"></td>
-  </tr>
-  <tr>
-    <td align="center">The popup</td>
-    <td align="center">Connecting to a server</td>
-  </tr>
-  <tr>
-    <td colspan="2"><img src="docs/images/themes.png" alt="The popup in light and dark themes"></td>
-  </tr>
-  <tr>
-    <td colspan="2" align="center">The popup follows the system's light or dark theme</td>
-  </tr>
-</table>
-
 ## Quick start
 
 1. **Run the server** on any computer with [Rex](https://www.superlogical.com/rex/) 1.0.1+ and Node 20+:
