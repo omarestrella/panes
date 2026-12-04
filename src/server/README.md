@@ -18,4 +18,14 @@ This server is separate from any other Rex server on the machine. Its sessions a
 
 It runs in the foreground. Ctrl-C stops it, and your groups are still there next time.
 
+To keep it running in the background instead:
+
+```sh
+npx @omarestrella/panes daemon start    # start it, and wait until it's ready
+npx @omarestrella/panes daemon status   # is it running, and at what address
+npx @omarestrella/panes daemon stop     # stop it
+```
+
+`daemon start` shows the same steps, including the Tailscale link the first time, then leaves the server running after you close the terminal. Rex runs it (`rex server start`) on the server's own socket, so it doesn't touch your regular Rex server, and keeps its log: `daemon status` prints the command to read it. `daemon stop` and `daemon status` find the server by `--hostname`, so pass the one you started it with. It doesn't start again after a restart; run `daemon start` again.
+
 MIT licensed. Panes isn't affiliated with Superlogical, who make Rex.

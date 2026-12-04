@@ -14,7 +14,7 @@ You need [Rex](https://www.superlogical.com/rex/) 1.0.1+ and Node 20+ (or Bun) o
 npx @omarestrella/panes     # or: bunx @omarestrella/panes, pnpx @omarestrella/panes
 ```
 
-It starts a separate Rex server just for Panes. Every session on it becomes a shared group, so don't use the Rex server you work in day to day. The first time, it prints a Tailscale link to approve the server. After that it prints its address. Leave it running. Options are in [src/server/README.md](src/server/README.md).
+It starts a separate Rex server just for Panes. Every session on it becomes a shared group, so don't use the Rex server you work in day to day. The first time, it prints a Tailscale link to approve the server. After that it prints its address. Leave it running, or run `npx @omarestrella/panes daemon start` to keep it running in the background (`daemon status` and `daemon stop` check on it and stop it). Options are in [src/server/README.md](src/server/README.md).
 
 If you'd rather not run the launcher, start Rex yourself with the same options it uses:
 
