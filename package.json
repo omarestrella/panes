@@ -1,7 +1,7 @@
 {
   "name": "panes",
   "private": true,
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Panes: a browser extension that keeps tab groups, tabs and split views in sync across browsers through a Rex server.",
   "license": "MIT",
   "type": "module",

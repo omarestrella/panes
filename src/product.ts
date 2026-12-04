@@ -7,7 +7,7 @@ export const PRODUCT_NAME = "Panes";
 export const LISTING_NAME = "Panes: Browser Sync powered by Rex";
 /** The GitHub repository: the extension's homepage. */
 export const REPOSITORY = "omarestrella/panes";
-export const VERSION = "0.1.1";
+export const VERSION = "0.1.2";
 
 /** The extension's IDs: the Rex server must allow these origins. `store` is filled in after the first upload. */
 export const EXTENSION_IDS: string[] = [ids.dev, ids.store].filter((x): x is string => typeof x === "string" && x.length === 32);
